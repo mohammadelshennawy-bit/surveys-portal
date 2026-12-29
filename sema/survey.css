@@ -45,3 +45,6 @@ button,label,.op,select{touch-action:manipulation;-webkit-tap-highlight-color:tr
 [lang=en]{font-family:Inter,"Segoe UI",Arial,sans-serif}[lang=en] .miss::after{content:"You have not answered this question yet"}[lang=en] .sk.miss[data-need=b]::after{content:"You answered the first question. The second one for this skill is missing"}[lang=en] .new::before{content:"An extra question that appeared because of your answer"}[dir=ltr] .sk.miss,[dir=ltr] .gr.miss{box-shadow:inset 4px 0 0 var(--bad)}
 
 .prs{border-top:1px solid var(--line);padding:26px 0 0;max-width:560px;margin:0 auto}.prs h3{font-size:22px}.prs h3 small{font-size:15px;font-weight:500;color:var(--mut)}.prs>p{margin:4px 0 14px}.prs form{display:grid;gap:14px}.prs form>label,.prs .two label{display:grid;gap:4px;font-weight:700}.prs .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.prs .hnt{color:var(--mut);font-size:15px;font-weight:500}.prs small.hnt{margin-top:-8px}.prs fieldset{margin:4px 0 0}.prs legend{font-size:17px}.prs .err{margin:0}.prs [aria-invalid]{border-color:var(--bad)}.sv:has(.prs) .msg{padding-bottom:34px}
+.trl{background:#efe6fa;color:#4a2378;border-radius:12px;padding:12px 16px;margin:20px 0 0;font-size:16px;text-align:start}
+/* لون التجربة: بنفسجي للصفحة كلها، ويعود الأزرق مع التشغيل الفعلي */
+:root.pilot{--sema:#6a3a9c;--c:#6a3a9c}
