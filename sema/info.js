@@ -10,12 +10,12 @@
     ['about', ['نظرة عامة وشروط القبول', 'Overview and admission'], ['الرؤية والرسالة، ومن يمكنه التقدم', 'Vision, mission and who can apply']],
     ['goals', ['الأهداف والمهارات والساعات', 'Objectives, skills and hours'], ['أهداف كل درجة ومهاراتها وعدد مقرراتها', 'Objectives, skills and number of courses for each degree']],
     ['video', ['فيديو مختصر', 'Short video'], ['البرنامج في 3 دقائق', 'The program in 3 minutes']]];
-  let hidden = [], D = null, dlg = null, cur = '', deg = 1, pushed = false; const seen = new Set();
+  let hidden = [], D = null, dlg = null, cur = '', deg = 1, pushed = false, stop = null; const seen = new Set();
   const on = () => SEC.filter(s => !hidden.includes(s[0]));
   const cards = () => !on().length ? '' : '<section class="inf-c"><h2>' + L('تعرّف على البرنامج أولًا', 'Get to know the program first') + '</h2><p>' + L('للاطلاع فقط، ويمكنك فتحها أيضًا أثناء الإجابة.', 'For information only. You can also open these while answering.') + '</p><div>' + on().filter(s => s[0] !== 'video').map(s => '<button type="button" data-info="' + s[0] + '" class="i-' + s[0] + '"><b>' + esc(P(s[1])) + '</b><span>' + esc(P(s[2])) + '</span></button>').join('') + '</div>' + (hidden.includes('video') ? '' : V.video()) + '</section>';
   // مقاطع قصيرة تشرح طريقة الإجابة، تظهر في الصفحة الأولى
-  const HELP = [['r1', 'كيف تبدأ؟', 'How to start'], ['r2', 'كيف تجيب؟', 'How to answer'], ['r3', 'كيف تتعرّف على البرنامج؟', 'How to explore the program']];
-  const help = () => !root.SURVEY_HELP || hidden.includes('help') ? '' : '<section class="inf-c hlp"><h2>' + L('شرح الإجابة بالفيديو', 'How to answer: short videos') + '</h2><p>' + L('ثلاثة مقاطع قصيرة، كل منها نحو دقيقة.', 'Three short clips in Arabic, about one minute each.') + '</p><ul tabindex="0" aria-label="' + L('مقاطع الشرح', 'Help videos') + '">' + HELP.map(h => '<li><video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="' + HB + h[0] + '.webp" src="' + HB + h[0] + '.mp4" aria-label="' + L(h[1], h[2]) + '"></video><b>' + L(h[1], h[2]) + '</b></li>').join('') + '</ul></section>';
+  const HELP = [['r1', 'كيف تبدأ؟', 'How to start', 'arCClcLM4co'], ['r2', 'كيف تجيب؟', 'How to answer', 'LL_zlze79Tk'], ['r3', 'كيف تتعرّف على البرنامج؟', 'How to explore the program', 'WwHpzueyMF4']];
+  const help = () => hidden.includes('help') ? '' : '<section class="inf-c hlp"><h2>' + L('شرح الإجابة بالفيديو', 'How to answer: short videos') + '</h2><p>' + L('ثلاثة مقاطع قصيرة، كل منها نحو دقيقة.', 'Three short clips in Arabic, about one minute each.') + '</p><ul tabindex="0" aria-label="' + L('مقاطع الشرح', 'Help videos') + '">' + HELP.map(h => '<li class="vd"><button type="button" data-vid="' + h[3] + '" aria-label="' + L('تشغيل: ' + h[1], 'Play: ' + h[2]) + '"><img src="' + HB + h[0] + '.webp" alt="" loading="lazy"><i>▶</i></button><b>' + L(h[1], h[2]) + '</b></li>').join('') + '</ul></section>';
   const button = () => on().length ? '<button type="button" class="lng" data-info="">' + L('عن البرنامج', 'About') + '</button>' : '';
   const degs = () => '<div class="seg" role="group" aria-label="' + L('الدرجة', 'Degree') + '">' + D.degrees.map((d, i) => '<button type="button" data-deg="' + i + '" aria-pressed="' + (i === deg) + '">' + esc(P(d.n)) + '</button>').join('') + '</div>';
   const V = {
@@ -30,8 +30,8 @@
     const a = dlg.querySelector('nav [aria-pressed=true]'), n = dlg.querySelector('nav'); n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - n.clientWidth / 2 + a.clientWidth / 2; dlg.scrollTop = 0; if (top !== false) dlg.querySelector('main').focus({ preventScroll: true });
   }
   const mark = x => { seen.add(x); try { localStorage.setItem('survey-info', JSON.stringify([...seen])); } catch (e) {} };
-  function play(b) { mark('video'); if (root.INFO_DEMO) { const a = document.createElement('p'); a.className = 'hint'; a.innerHTML = 'في الصفحة المنشورة يعمل الفيديو هنا مباشرة. <a href="https://youtu.be/' + b.dataset.vid + '" target="_blank" rel="noopener">شاهده الآن على يوتيوب</a>'; b.after(a); b.dataseb.dataset.vid = ''; return; }
-      const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.vid + '?autoplay=1&rel=0&playsinline=1&hl=' + L('ar', 'en'); f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; b.replaceWith(f); }
+  function play(b) { if (b.dataset.vid === VID.id) mark('video'); if (stop) stop(); if (root.INFO_DEMO) { const a = document.createElement('p'); a.className = 'hint'; a.innerHTML = 'في الصفحة المنشورة يعمل الفيديو هنا مباشرة. <a href="https://youtu.be/' + b.dataset.vid + '" target="_blank" rel="noopener">شاهده الآن على يوتيوب</a>'; b.after(a); b.dataset.vid = ''; return; }
+      const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.vid + '?autoplay=1&rel=0&playsinline=1&hl=' + L('ar', 'en'); f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; b.replaceWith(f); stop = () => { if (f.isConnected) f.replaceWith(b); stop = null; }; f.focus(); }
   function click(e) {
     const b = e.target.closest('button'), t = b && b.dataset; if (!b) return;
     if ('x' in t) return close(); if (t.sec) { cur = t.sec; draw(); } else if (t.deg) { const y = dlg.scrollTop; deg = +t.deg; draw(false); dlg.scrollTop = y; dlg.querySelector('[data-deg="' + deg + '"]').focus({ preventScroll: true }); } else if (t.vid) play(b);
@@ -47,7 +47,6 @@
   addEventListener('popstate', e => { if (pushed === 'skip') { pushed = false; e.stopImmediatePropagation(); } else if (dlg && dlg.open) { e.stopImmediatePropagation(); close(true); } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) return open(b.dataset.info); const v = e.target.closest('.inf-c [data-vid]'); if (v && v.dataset.vid) play(v); });
   try { JSON.parse(localStorage.getItem('survey-info') || '[]').forEach(x => seen.add(x)); } catch (e) {}
-  // مقطع واحد يعمل في كل مرة
-  document.addEventListener('play', e => document.querySelectorAll('.hlp video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+  // stop: مقطع واحد يعمل في كل مرة، ويرجع السابق إلى صورته
   root.Info = { help, cards, button, open, seen: () => [...seen], reset: () => seen.clear(), setHidden: h => { hidden = h || []; }, SEC };
 })(window);
