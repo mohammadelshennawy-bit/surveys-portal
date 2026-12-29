@@ -16,6 +16,7 @@
   // مقاطع قصيرة تشرح طريقة الإجابة، تظهر في الصفحة الأولى
   const HELP = [['r1', 'كيف تبدأ؟', 'How to start', 'arCClcLM4co'], ['r2', 'كيف تجيب؟', 'How to answer', 'LL_zlze79Tk'], ['r3', 'كيف تتعرّف على البرنامج؟', 'How to explore the program', 'WwHpzueyMF4']];
   const help = () => hidden.includes('help') ? '' : '<section class="inf-c hlp"><h2>' + L('شرح الإجابة بالفيديو', 'How to answer: short videos') + '</h2><p>' + L('ثلاثة مقاطع قصيرة، كل منها نحو دقيقة.', 'Three short clips in Arabic, about one minute each.') + '</p><ul tabindex="0" aria-label="' + L('مقاطع الشرح', 'Help videos') + '">' + HELP.map(h => '<li class="vd"><button type="button" data-vid="' + h[3] + '" aria-label="' + L('تشغيل: ' + h[1], 'Play: ' + h[2]) + '"><img src="' + HB + h[0] + '.webp" alt="" loading="lazy"><i>▶</i></button><b>' + L(h[1], h[2]) + '</b></li>').join('') + '</ul></section>';
+  const jump = () => hidden.includes('help') ? '' : '<button type="button" class="jmp" data-jump><i>▶</i>' + L('شاهد كيف تجيب: 3 مقاطع قصيرة', 'Watch how to answer: 3 short clips') + '</button>';
   const button = () => on().length ? '<button type="button" class="lng" data-info="">' + L('عن البرنامج', 'About') + '</button>' : '';
   const degs = () => '<div class="seg" role="group" aria-label="' + L('الدرجة', 'Degree') + '">' + D.degrees.map((d, i) => '<button type="button" data-deg="' + i + '" aria-pressed="' + (i === deg) + '">' + esc(P(d.n)) + '</button>').join('') + '</div>';
   const V = {
@@ -45,8 +46,8 @@
   }
   // زر الرجوع في الهاتف يغلق المعلومات ويعيد المجيب إلى مكانه. يُسجَّل قبل مستمعات الاستبيان
   addEventListener('popstate', e => { if (pushed === 'skip') { pushed = false; e.stopImmediatePropagation(); } else if (dlg && dlg.open) { e.stopImmediatePropagation(); close(true); } });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) return open(b.dataset.info); const v = e.target.closest('.inf-c [data-vid]'); if (v && v.dataset.vid) play(v); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-jump]')) return document.querySelector('.hlp').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); const b = e.target.closest('[data-info]'); if (b) return open(b.dataset.info); const v = e.target.closest('.inf-c [data-vid]'); if (v && v.dataset.vid) play(v); });
   try { JSON.parse(localStorage.getItem('survey-info') || '[]').forEach(x => seen.add(x)); } catch (e) {}
   // stop: مقطع واحد يعمل في كل مرة، ويرجع السابق إلى صورته
-  root.Info = { help, cards, button, open, seen: () => [...seen], reset: () => seen.clear(), setHidden: h => { hidden = h || []; }, SEC };
+  root.Info = { help, jump, cards, button, open, seen: () => [...seen], reset: () => seen.clear(), setHidden: h => { hidden = h || []; }, SEC };
 })(window);

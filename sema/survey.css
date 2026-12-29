@@ -54,6 +54,7 @@ button,label,.op,select{touch-action:manipulation;-webkit-tap-highlight-color:tr
 .pilot .band::after{position:absolute;top:16px;inset-inline-end:max(16px,calc(50vw - 362px))}
 [lang=en] .band::after{content:"TRIAL"!important;transform:rotate(12deg)}
 @media(min-width:600px){.pilot .band{padding-top:76px}}
+.pilot[lang=en] .band{padding-top:76px}
 .pilot .rs .top h1::after{display:inline-block;vertical-align:middle;font-size:22px;border-width:3px;padding:5px 12px 9px;margin:8px 14px;transform:rotate(-10deg)}
 @keyframes stamp{0%,100%{opacity:1}50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.pilot .band::after,.pilot .rs .top h1::after{animation:none!important}}
