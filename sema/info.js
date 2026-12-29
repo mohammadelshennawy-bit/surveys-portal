@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   const BASE = root.INFO_BASE || new URL('info/', document.currentScript.src).href, EN = () => root.SurveyApp && root.SurveyApp.lang() === 'en', L = (a, e) => EN() ? e : a, P = x => x[EN() ? 1 : 0];
+  const HB = root.HELP_BASE || new URL('help/', document.currentScript.src).href;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const VID = { id: 'tbxDKlitKKI', t: ['البرنامج في 3 دقائق', 'The program in 3 minutes'], d: ['تعريف مختصر بالبرنامج ودرجاته.', 'A short introduction to the program and its degrees (in Arabic).'] };
   const SEC = [
@@ -12,6 +13,9 @@
   let hidden = [], D = null, dlg = null, cur = '', deg = 1, pushed = false; const seen = new Set();
   const on = () => SEC.filter(s => !hidden.includes(s[0]));
   const cards = () => !on().length ? '' : '<section class="inf-c"><h2>' + L('تعرّف على البرنامج أولًا', 'Get to know the program first') + '</h2><p>' + L('للاطلاع فقط، ويمكنك فتحها أيضًا أثناء الإجابة.', 'For information only. You can also open these while answering.') + '</p><div>' + on().filter(s => s[0] !== 'video').map(s => '<button type="button" data-info="' + s[0] + '" class="i-' + s[0] + '"><b>' + esc(P(s[1])) + '</b><span>' + esc(P(s[2])) + '</span></button>').join('') + '</div>' + (hidden.includes('video') ? '' : V.video()) + '</section>';
+  // مقاطع قصيرة تشرح طريقة الإجابة، تظهر في الصفحة الأولى
+  const HELP = [['r1', 'كيف تبدأ؟', 'How to start'], ['r2', 'كيف تجيب؟', 'How to answer'], ['r3', 'كيف تتعرّف على البرنامج؟', 'How to explore the program']];
+  const help = () => !root.SURVEY_HELP || hidden.includes('help') ? '' : '<section class="inf-c hlp"><h2>' + L('شرح الإجابة بالفيديو', 'How to answer: short videos') + '</h2><p>' + L('ثلاثة مقاطع قصيرة، كل منها نحو دقيقة.', 'Three short clips in Arabic, about one minute each.') + '</p><ul tabindex="0" aria-label="' + L('مقاطع الشرح', 'Help videos') + '">' + HELP.map(h => '<li><video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="' + HB + h[0] + '.webp" src="' + HB + h[0] + '.mp4" aria-label="' + L(h[1], h[2]) + '"></video><b>' + L(h[1], h[2]) + '</b></li>').join('') + '</ul></section>';
   const button = () => on().length ? '<button type="button" class="lng" data-info="">' + L('عن البرنامج', 'About') + '</button>' : '';
   const degs = () => '<div class="seg" role="group" aria-label="' + L('الدرجة', 'Degree') + '">' + D.degrees.map((d, i) => '<button type="button" data-deg="' + i + '" aria-pressed="' + (i === deg) + '">' + esc(P(d.n)) + '</button>').join('') + '</div>';
   const V = {
@@ -43,5 +47,7 @@
   addEventListener('popstate', e => { if (pushed === 'skip') { pushed = false; e.stopImmediatePropagation(); } else if (dlg && dlg.open) { e.stopImmediatePropagation(); close(true); } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) return open(b.dataset.info); const v = e.target.closest('.inf-c [data-vid]'); if (v && v.dataset.vid) play(v); });
   try { JSON.parse(localStorage.getItem('survey-info') || '[]').forEach(x => seen.add(x)); } catch (e) {}
-  root.Info = { cards, button, open, seen: () => [...seen], reset: () => seen.clear(), setHidden: h => { hidden = h || []; }, SEC };
+  // مقطع واحد يعمل في كل مرة
+  document.addEventListener('play', e => document.querySelectorAll('.hlp video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+  root.Info = { help, cards, button, open, seen: () => [...seen], reset: () => seen.clear(), setHidden: h => { hidden = h || []; }, SEC };
 })(window);

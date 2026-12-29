@@ -47,7 +47,7 @@ revoke all on public.survey_programs, public.survey_responses, public.survey_inv
 
 create or replace function public.survey_status(p_code text default null)
 returns json language sql stable security definer set search_path = public as $$
-  select json_build_object(
+  select json_build_object('contacts', to_regclass('public.survey_contacts') is not null,
     'programs', coalesce((select json_agg(json_build_object('program', program, 'emp', emp_open, 'stu', stu_open, 'content', content, 'rev', rev, 'contact', contact) order by program) from survey_programs where visible), '[]'::json),
     'used', coalesce((select to_json(answered) from survey_invites where code = upper(p_code)), '[]'::json));
 $$;
