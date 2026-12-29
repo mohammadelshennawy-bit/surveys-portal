@@ -4,7 +4,7 @@
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = root.SURVEY;
-  const SRC = document.currentScript && document.currentScript.src, IMG = root.SURVEY_IMG || { usc: new URL('img/usc.webp', SRC).href, esri: new URL('img/esri.webp', SRC).href };
+  const SRC = document.currentScript && document.currentScript.src, IMG = root.SURVEY_IMG || { usc: new URL('img/usc.webp', SRC).href, esri: new URL('img/esri.webp?v=2', SRC).href };
   // اللغة: العربية هي الأصل، والمجيب يبدّلها من الزر أعلى الصفحة
   let lang = 'ar'; const EN = () => lang === 'en', L = (ar, en) => EN() ? en : ar;
   try { lang = new URLSearchParams(location.search).get('l') || localStorage.getItem('survey-lang') || 'ar'; if (lang !== 'en') lang = 'ar'; } catch (e) {}
