@@ -3,31 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>إدارة بوابة الاستبيانات</title>
-<link rel="icon" type="image/svg+xml" href="../img/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../survey.css?v=10"><link rel="stylesheet" href="results.css?v=10">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
-</head>
-<body>
-<main id="rs" class="rs"><div class="msg"><p>جارٍ الفتح…</p></div></main>
-<script src="../en.js?v=10"></script><script src="../questions.js?v=10"></script><script src="../api.js?v=10"></script><script src="../app.js?v=10"></script><script src="qrcode.js"></script><script src="editor.js?v=10"></script><script src="results.js?v=10"></script>
+<meta name="robots" content="noindex">
+<title>إدارة استبيان برنامج الإدارة البيئية المستدامة في الزراعة</title>
 <script>
-(async function () {
-  const el = document.getElementById('rs'), HERE = location.origin + location.pathname.replace(/index\.html$/, ''), esc = SurveyApp.esc;
-  const gate = (t, d, b, pick) => { el.innerHTML = '<div class="msg"><h2>' + t + '</h2><p>' + d + '</p><button class="btn">' + b + '</button><a href="../">صفحة الاستبيانات</a></div>';
-    el.querySelector('button').onclick = async () => { const { error } = await A.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: HERE, queryParams: pick ? { prompt: 'select_account' } : {} } }); if (error) el.querySelector('p').textContent = 'تعذر بدء الدخول: ' + error.message; }; };
-  let A;
-  try {
-    A = SurveyAdminApi(); const { data: { session } } = await A.sb.auth.getSession();
-    if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
-    if (!session) return gate('إدارة بوابة الاستبيانات', 'هذه الصفحة للمدير ولمن يضيفهم. سجّل الدخول بحساب Google.', 'الدخول بحساب Google');
-    const who = await A.access(); if (!who) return gate('ليس لهذا الحساب صلاحية', esc(session.user.email || ''), 'الدخول بحساب آخر', true);
-    ResultsApp.mount(el, { api: A, viewer: who === 'viewer', base: new URL('../', HERE).href, onOut: async () => { await A.sb.auth.signOut({ scope: 'local' }); location.reload(); } });
-  } catch (e) { el.innerHTML = '<div class="msg"><h2>تعذر الفتح</h2><p>' + esc(e.message) + '</p></div>'; }
-})();
+// العنوان القديم: يحوّل إلى العنوان الحالي ويحتفظ بالفئة وقناة النشر ورمز الدعوة واللغة
+(function () { var p = new URLSearchParams(location.search); var q = p.toString(); location.replace('../sema/admin/' + (q ? '?' + q : '') + location.hash); })();
 </script>
-</body>
+<noscript><meta http-equiv="refresh" content="0;url=../sema/admin/"></noscript>
+</head>
+<body style="font-family:Tahoma,sans-serif;text-align:center;padding:60px 20px"><p>انتقلت الصفحة إلى عنوان جديد. <a href="../sema/admin/">افتح صفحة المدير</a></p></body>
 </html>
